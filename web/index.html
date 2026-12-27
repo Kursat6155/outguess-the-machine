@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can the machine read you? A guard game with a proof</title>
+<meta name="description" content="Guard three gates for 75 rounds while an attacker learns your habits. Mathematics says how unpredictable you need to be, and dice show you how you did.">
+<link rel="canonical" href="https://kursat6155.github.io/outguess-the-machine/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Can the machine read you?">
+<meta property="og:description" content="Guard three gates. The attacker learns your habits. Can you be as unpredictable as dice?">
+<meta property="og:url" content="https://kursat6155.github.io/outguess-the-machine/">
+<meta property="og:image" content="https://kursat6155.github.io/outguess-the-machine/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M4 28V14a6 6 0 0 1 12 0v14zM18 28V9a5 5 0 0 1 10 0v19z' fill='%23123a35'/><circle cx='23' cy='14' r='3' fill='%23f0a81c'/></svg>">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<main>
+  <h1>Can the machine read you?</h1>
+  <p>You guard one of three gates. The machine attacks one at the same moment. An unguarded gate costs you its value: 3, 4 or 6 points. The machine learns your habits, so do not have any. "Dice" shows what fair dice would lose on average.</p>
+
+  <div id="arena">
+    <div class="score"><span id="round"></span><strong id="points"></strong><span id="dice"></span></div>
+    <progress id="bar" max="75" value="0" aria-label="Rounds played"></progress>
+    <div class="gates">
+      <button class="gate" aria-label="Guard the small gate, worth 3"><span class="door" style="--h:46%"><b>3</b></span><kbd>1</kbd></button>
+      <button class="gate" aria-label="Guard the middle gate, worth 4"><span class="door" style="--h:62%"><b>4</b></span><kbd>2</kbd></button>
+      <button class="gate" aria-label="Guard the big gate, worth 6"><span class="door" style="--h:94%"><b>6</b></span><kbd>3</kbd></button>
+    </div>
+    <p id="status" role="status"></p>
+  </div>
+
+  <div id="report" hidden>
+    <h2 id="title" tabindex="-1"></h2>
+    <p id="text"></p>
+    <p id="habit"></p>
+    <table>
+      <thead><tr><th>Gate</th><th>Guarded</th><th>Fair odds</th></tr></thead>
+      <tbody id="odds"></tbody>
+    </table>
+    <div class="tools">
+      <button id="again" class="main">Play again</button>
+      <button id="copy">Copy my result</button>
+      <button id="check">Check that the machine did not cheat</button>
+    </div>
+    <textarea id="share" rows="3" aria-label="Your result" hidden></textarea>
+    <p id="checked" class="note" role="status"></p>
+  </div>
+
+  <section>
+    <h2>Complete randomness is not the answer</h2>
+    <p>Guarding every gate equally often is as random as it gets, and it is expensive. The attacker then simply hits the big gate. In our simulations it costs 40% more than the right dice.</p>
+    <p>The right odds make every gate equally attractive to attack. You find them with one equation, and then no attacker can take more than 2.67 points a round on average, even if it knows your odds. <a href="https://github.com/Kursat6155/outguess-the-machine/blob/main/docs/PROOF.md">See why</a>.</p>
+  </section>
+
+  <section>
+    <h2>Does this matter outside a game?</h2>
+    <p>Guards, inspectors and patrols face the same problem: whoever follows a routine can be watched and avoided. Los Angeles airport has used <a href="https://ojs.aaai.org/index.php/aimagazine/article/view/2173">software built on this kind of game</a> to randomise its checkpoints.</p>
+  </section>
+
+  <section>
+    <h2>No tricks</h2>
+    <p>The machine decides each attack before you choose. Before round 1 it seals its random seed with a fingerprint. After the game you can open the seal and replay every attack.</p>
+    <p class="note">Seal: <code id="seal"></code></p>
+  </section>
+
+  <section>
+    <h2>Write a guard that beats it</h2>
+    <p>Bots compete in the <a href="https://github.com/Kursat6155/outguess-the-machine#bot-tournament">tournament</a>. Dice lose 2.67 points a round. A bot that knows the machine's code loses 2.45. On average nobody can go below 1.82, and that is proven.</p>
+    <p class="links"><a href="https://github.com/Kursat6155/outguess-the-machine">Source, proof and tournament</a>
+    <a href="https://eigenarium.com/en/sim/reinforcement-learning/">Watch another machine learn on Eigenarium</a>
+    <a href="https://kursat6155.github.io/balance-the-shortest-pole/">Play next: how short a pole can you balance?</a></p>
+  </section>
+</main>
+<footer>Made by <a href="https://github.com/Kursat6155">Kürşat Deniz</a></footer>
+</body>
+</html>
