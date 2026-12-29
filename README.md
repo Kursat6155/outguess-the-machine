@@ -1,6 +1,6 @@
-# Can the machine read you?
+# Outguess the Machine: A Browser Game About Game Theory
 
-You guard one of three gates. A machine attacks one at the same moment, and it learns your habits. **Mathematics says exactly how unpredictable you need to be. Dice manage it. Can you?**
+A browser game where you guard three gates against a machine that learns your habits, with a short proof of the odds.
 
 ### [▶ Play in your browser](https://kursat6155.github.io/outguess-the-machine/) (75 quick rounds, keys 1, 2, 3)
 
@@ -9,6 +9,8 @@ You guard one of three gates. A machine attacks one at the same moment, and it l
 [![CI](https://github.com/Kursat6155/outguess-the-machine/actions/workflows/ci.yml/badge.svg)](https://github.com/Kursat6155/outguess-the-machine/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 ![No dependencies](https://img.shields.io/badge/dependencies-none-blue.svg)
+
+You guard one of three gates. A machine attacks one at the same moment, and it learns your habits. **Mathematics says exactly how unpredictable you need to be. Dice manage it. Can you?**
 
 ## Three things to find out
 
@@ -70,10 +72,6 @@ The tests confirm both fair odds against a search over many alternatives, run th
 - **75 rounds are few.** Luck remains. A dice player scores between 2.43 and 3.01 in nine of ten games, so one good game does not prove that you are unpredictable.
 - **The machine is simple on purpose.** It looks for six kinds of habits. A larger model could find others.
 
-## Go further
-
-[**Reinforcement Learning on Eigenarium**](https://eigenarium.com/en/sim/reinforcement-learning/), on my free site with 48 live science simulations, shows a machine that learns from reward.
-
 ## Related projects
 
 - [balance-the-shortest-pole](https://github.com/Kursat6155/balance-the-shortest-pole): your reaction time against a proven limit
@@ -82,6 +80,12 @@ The tests confirm both fair odds against a search over many alternatives, run th
 - [energy-supply-routes](https://github.com/Kursat6155/energy-supply-routes): what happens to oil and gas flows when a strait closes
 - [guard-the-grid](https://github.com/Kursat6155/guard-the-grid): stop false meter readings that no alarm can see, at the lowest possible price
 - [fewer-lines-more-power](https://github.com/Kursat6155/fewer-lines-more-power): switch off power lines and deliver more, with a proven maximum
+
+## Related simulations
+
+- [Reinforcement Learning](https://eigenarium.com/en/sim/reinforcement-learning/): another way for a machine to learn from rewards.
+
+[Eigenarium](https://eigenarium.com/en/) is my free, open collection of interactive science simulations.
 
 ## Citation and author
 
